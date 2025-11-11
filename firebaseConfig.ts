@@ -1,27 +1,26 @@
-// Import the functions you need from the SDKs you need
+// Import Firebase SDK functions
 import { initializeApp } from "firebase/app";
-import { getAuth, initializeAuth, getReactNativePersistence  } from "firebase/auth/"
-import { getFirestore } from 'firebase/firestore/lite'
+import { initializeAuth, getReactNativePersistence } from "firebase/auth";
+import { getFirestore } from "firebase/firestore/lite";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
-// TODO: Add SDKs for Firebase products that you want to use
-// https://firebase.google.com/docs/web/setup#available-libraries
-
-// Your web app's Firebase configuration
+// 🔥 Your actual Firebase project configuration (from your console)
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_AUTH_DOMAIN",
-  databaseURL: "YOUR_DATABASE_URL",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_STORAGE_BUCKET",
-  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-  appId: "YOUR_APP_ID"
+  apiKey: "AIzaSyDTPY1YmJtqOqXBCBVsdsUWVON7IOJLrPw",
+  authDomain: "movie-app-2ba71.firebaseapp.com",
+  projectId: "movie-app-2ba71",
+  storageBucket: "movie-app-2ba71.appspot.com", // ✅ fix typo (should end with .appspot.com)
+  messagingSenderId: "152255946757",
+  appId: "1:152255946757:web:927f462fa56e71806fbc6c",
 };
 
-// Initialize Firebase
+// Initialize Firebase App
 export const FIREBASE_APP = initializeApp(firebaseConfig);
-// export const FIREBASE_AUTH = getAuth(FIREBASE_APP);
+
+// ✅ Initialize Auth with React Native Persistence (important for Expo)
 export const FIREBASE_AUTH = initializeAuth(FIREBASE_APP, {
-  persistence: getReactNativePersistence(AsyncStorage)
+  persistence: getReactNativePersistence(AsyncStorage),
 });
+
+// ✅ Initialize Firestore
 export const FIRESTORE = getFirestore(FIREBASE_APP);
